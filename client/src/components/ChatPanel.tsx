@@ -61,6 +61,9 @@ export function ChatPanel({ settings }: ChatPanelProps) {
               <p className="text-sm text-muted-foreground">
                 Hi. Describe your feedback and I will help structure it.
               </p>
+              <p className="text-[10px] text-muted-foreground/40 font-mono mt-1">
+                INNM-WOSDS v1.0 · request → inform → complete
+              </p>
               {!settings.aiApiKey && (
                 <p className="text-xs text-muted-foreground/70">
                   Add your API key in Settings for AI-powered responses.

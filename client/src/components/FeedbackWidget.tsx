@@ -51,9 +51,17 @@ export function FeedbackWidget() {
           <p className="text-sm text-muted-foreground leading-relaxed">
             Floating standalone chatbot for the ZQ ecosystem. Click the orange bubble to open the feedback widget.
           </p>
-          <p className="text-xs text-muted-foreground/60 mt-6">
-            INNM-WOSDS Protocol compliant
-          </p>
+          <div className="mt-6 space-y-1">
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+              <p className="text-xs text-green-500/80 font-mono">
+                INNM-WOSDS REGISTERED
+              </p>
+            </div>
+            <p className="text-[10px] text-muted-foreground/50 font-mono">
+              taskbox: zq-feedback-note v1.1.0
+            </p>
+          </div>
           <PerplexityAttribution />
         </div>
       </div>

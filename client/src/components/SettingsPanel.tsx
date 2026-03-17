@@ -1,6 +1,25 @@
 import { useState } from "react";
-import { Eye, EyeOff, Key, Github, Moon, Sun } from "lucide-react";
+import { Eye, EyeOff, Key, Github, Moon, Sun, FileJson, ChevronDown, ChevronUp } from "lucide-react";
 import type { AppSettings } from "./FeedbackWidget";
+
+// INNM-WOSDS Taskbox Registration Manifest
+const TASKBOX_MANIFEST = {
+  taskbox_id: "zq-feedback-note",
+  version: "1.1.0",
+  capabilities: ["feedback_collection", "github_issue_creation", "ai_chat"],
+  input_schema: "json://feedback-note/v1",
+  output_schema: "json://github-issue/v1",
+  compliance: {
+    hipaa: false,
+    audit_logging: true,
+    innm_wosds: true,
+  },
+  protocol: "INNM-WOSDS v1.0",
+  delegation_pattern: "request → inform → complete",
+  speech_acts: ["assertive", "expressive"],
+  coordinator_events: ["FeedbackCreated", "GitHubIssueSent"],
+  owner: "zubin.qayam@zqlab.io",
+};
 
 interface SettingsPanelProps {
   settings: AppSettings;
@@ -180,17 +199,84 @@ export function SettingsPanel({
         </button>
       </div>
 
+      {/* Divider */}
+      <div className="border-t border-border" />
+
+      {/* INNM Taskbox Manifest */}
+      <INNMManifestSection />
+
       {/* INNM-WOSDS badge */}
       <div className="mt-auto pt-4">
         <div className="bg-muted/50 rounded-lg p-2.5 text-center">
+          <div className="flex items-center justify-center gap-1.5 mb-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+            <p className="text-[10px] text-green-500/80 font-mono tracking-wide">
+              INNM-WOSDS REGISTERED
+            </p>
+          </div>
           <p className="text-[10px] text-muted-foreground font-mono tracking-wide">
-            INNM-WOSDS PROTOCOL
+            Taskbox: {TASKBOX_MANIFEST.taskbox_id}
           </p>
           <p className="text-[10px] text-muted-foreground/50 mt-0.5">
-            ZQ Feedback Note v1.0
+            ZQ Feedback Note v{TASKBOX_MANIFEST.version}
           </p>
         </div>
       </div>
+    </div>
+  );
+}
+
+function INNMManifestSection() {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div className="space-y-2">
+      <button
+        onClick={() => setExpanded(!expanded)}
+        className="flex items-center justify-between w-full group"
+        data-testid="toggle-manifest"
+      >
+        <div className="flex items-center gap-2">
+          <FileJson className="w-3.5 h-3.5 text-primary" />
+          <span className="text-xs font-semibold text-foreground">INNM Taskbox Manifest</span>
+        </div>
+        {expanded ? (
+          <ChevronUp className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
+        ) : (
+          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
+        )}
+      </button>
+      <p className="text-xs text-muted-foreground leading-relaxed">
+        Registration manifest for the INNM-WOSDS Coordinator.
+      </p>
+      {expanded && (
+        <div className="zq-float-in">
+          <pre className="bg-muted rounded-lg p-2.5 text-[10px] font-mono text-foreground/80 overflow-x-auto zq-scrollbar leading-relaxed">
+            {JSON.stringify(TASKBOX_MANIFEST, null, 2)}
+          </pre>
+          <div className="flex flex-wrap gap-1.5 mt-2">
+            {TASKBOX_MANIFEST.capabilities.map((cap) => (
+              <span
+                key={cap}
+                className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary"
+              >
+                {cap}
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 mt-2">
+            <span className="text-[10px] text-muted-foreground">Events:</span>
+            {TASKBOX_MANIFEST.coordinator_events.map((evt) => (
+              <span
+                key={evt}
+                className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-muted text-muted-foreground"
+              >
+                {evt}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
